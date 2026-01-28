@@ -1,0 +1,198 @@
+/* --- Variáveis de Cores (Baseadas na sua logo) --- */
+:root {
+    --primary-pink: #d8a7b1; /* Tom de rosa da logo */
+    --accent-blue: #0097B2; /* Cor do botão enviar */
+    --bg-light: #fdfdfd;
+    --text-dark: #333;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #F6F2F1;
+    color: var(--text-dark);
+    line-height: 1.6;
+}
+
+/* --- Container Principal --- */
+main {
+    max-width: 450px;
+    margin: 20px auto; /* Centraliza o card na tela */
+    background: #fff;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+}
+
+/* === CORREÇÃO IMAGEM DO CARRINHO === */
+
+#cart-items {
+    display: block;
+    overflow: visible !important;
+}
+
+.cart-item {
+    display: flex !important;
+    align-items: center !important;
+    gap: 12px;
+    width: 100%;
+}
+
+.cart-item img {
+    width: 60px !important;
+    height: 60px !important;
+    min-width: 60px !important;
+    min-height: 60px !important;
+    object-fit: cover;
+    border-radius: 8px;
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    position: relative;
+    z-index: 9999;
+}
+
+/* Títulos */
+h1 {
+    font-size: 1.6rem;
+    text-align: center;
+    margin-bottom: 10px;
+    color: #000;
+}
+
+h2 {
+    font-size: 1.4rem;
+    text-align: center;
+    margin: 20px 0;
+    font-weight: 800;
+}
+
+p {
+    text-align: center;
+    color: #666;
+    margin-bottom: 5px;
+}
+
+#total-itens {
+    color: var(--accent-green);
+}
+
+/* --- Formulário e Inputs --- */
+#contato-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+input[type="text"], 
+select {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #e0e0e0;
+    border-radius: 10px;
+    font-size: 1rem;
+    background-color: #fff;
+}
+
+input:focus, select:focus {
+    outline: none;
+    border-color: var(--primary-pink);
+}
+
+/* Botão Enviar Especial */
+#btn-enviar {
+    background-color: var(--accent-blue);
+    color: white;
+    border: none;
+    padding: 16px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    border-radius: 10px;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: opacity 0.2s;
+}
+
+#btn-enviar:hover {
+    opacity: 0.9;
+}
+
+.remove-btn {
+    background: #ff4d4d;
+    color: white;
+    border: none;
+    padding: 6px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+.remove-btn:hover {
+    background: #e63b3b;
+}
+
+.item-carrinho {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 15px;
+}
+
+.quantidade {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 5px;
+}
+
+.quantidade button {
+    width: 28px;
+    height: 28px;
+    border: none;
+    background: #222;
+    color: #fff;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+/* Add a hover effect to give feedback to the user */
+.quantidade button:hover {
+    background: #444;
+}
+
+/* Add a disabled state for when the quantity is at 1 or 0 */
+.quantidade button:disabled {
+    background: #ccc;
+    cursor: not-allowed;
+}
+
+/* Ensure the text can't be accidentally highlighted when clicking fast */
+.quantidade span {
+    user-select: none;
+}
+
+.quantidade span {
+    min-width: 20px;
+    text-align: center;
+    font-weight: bold;
+}
+
+
+/* --- Ajuste Mobile --- */
+@media (max-width: 480px) {
+    body {
+        padding: 10px;
+    }
+    
+    main {
+        margin: 10px auto;
+        padding: 20px;
+        width: 100%; /* Ocupa a largura disponível no celular */
+    }
+}

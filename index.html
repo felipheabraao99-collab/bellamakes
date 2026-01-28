@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="bl.css">
+</head>
+<body>
+    <div id="navbar">
+        <a href="#home" id="nav_logo"><img src="WhatsApp Image 2026-01-23 at 11.43.19.jpeg" alt="logonav">
+            </a>
+            <div class="search-box">
+    <input type="text" id="searchInput" placeholder="Pesquisar produtos..." onkeyup="pesquisar()">
+    <i class="fa fa-search"></i>
+</div>
+    </div>
+
+    <a href="carrinho.html" class="cart-float">
+    <i class="fa-solid fa-cart-shopping"></i>
+    <span class="cart-count">3</span>
+    </div>
+</a>
+    <div class="frete-bar">
+    <div class="frete-track">
+        <span>🚚 FRETE GRÁTIS • FRETE GRÁTIS • FRETE GRÁTIS • FRETE GRÁTIS • FRETE GRÁTIS •</span>
+        <span>🚚 FRETE GRÁTIS • FRETE GRÁTIS • FRETE GRÁTIS • FRETE GRÁTIS • FRETE GRÁTIS •</span>
+    </div>
+</div>
+
+    <main id="content">
+    <section id="home">
+        <div id="cta">
+            <h1 class="title">A beleza que valoriza sua <span>essência</span></h1>
+
+<p class="description">
+    Os melhores preços em maquiagens e acessórios selecionados.
+</p>
+
+<p class="description">
+    Somos uma loja especializada em beleza, unindo qualidade, estilo e autoestima.
+</p>
+
+<p class="description">
+    Tangará – RN.
+</p>
+
+<a href="https://www.instagram.com/usebellamakes_?igsh=dG1zbnIzNmM1ZDJw" target="_blank" class="btn-instagram">
+    <i class="fab fa-instagram"></i> Instagram
+</a>
+
+        </div>
+        <p class="description modelos-indicador">
+    Explore nossos produtos abaixo <br> 
+    ⬇️
+</p>
+    </section>
+
+    <section>
+
+    <ul id="listaProdutos"></ul>
+
+    <div class="dishes">
+
+        <!-- PRODUTO -->
+        <div class="dish">
+            <div class="heart-icon">
+                <i class="fa-regular"></i>
+            </div>
+
+            <div class="dish-slider">
+                <img src="WhatsApp Image 2026-01-25 at 17.30.27.jpeg" class="active" onclick="abrirModal(this)">
+            </div>
+
+            <h3 class="dish-title">Pó Banana Soft Focus Miss Rôse – Linha Sinta-se</h3>
+
+            <span class="dish-description">
+                O Pó Banana Soft Focus Miss Rôse é ideal para selar a maquiagem com acabamento natural e aveludado. Sua fórmula de textura fina ajuda a disfarçar linhas finas e imperfeições, proporcionando um efeito soft focus que deixa a pele mais uniforme e suave.
+            </span>
+
+            <div class="dish-price">
+                <h4>R$ 10,00</h4>
+                <button 
+                    class="btn-default add-cart"
+                    data-name="Pó Banana Soft Focus Miss Rôse – Linha Sinta-se"
+                    data-id="produto1"
+                    data-price="10.00"
+                    data-img="WhatsApp Image 2026-01-25 at 17.30.27.jpeg"
+                    type="button">
+                    Comprar
+                </button>
+            </div>
+        </div>
+
+        <!-- OUTRO PRODUTO -->
+        <div class="dish">
+            <div class="heart-icon">
+                <i class="fa-regular"></i>
+            </div>
+
+            <div class="dish-slider">
+                <img src="WhatsApp Image 2026-01-27 at 18.21.42.jpeg" class="active" onclick="abrirModal(this)">
+            </div>
+
+            <h3 class="dish-title">Baby Doll Blush – Belle Angel</h3>
+
+            <span class="dish-description">
+                O Baby Doll Blush Belle Angel é perfeito para quem ama um visual delicado, romântico e com aquele efeito “bochechas coradas naturalmente”.
+            </span>
+
+            <div class="dish-price">
+                <h4>R$ 15,00</h4>
+                <button 
+                    class="btn-default add-cart"
+                    data-name="Baby Doll Blush – Belle Angel"
+                    data-id="produto2"
+                    data-price="15.00"
+                    data-img="WhatsApp Image 2026-01-27 at 18.21.42.jpeg"
+                    type="button">
+                    Comprar
+                </button>
+            </div>
+        </div>
+
+        <div class="dish">
+            <div class="heart-icon">
+                <i class="fa-regular"></i>
+            </div>
+
+            <div class="dish-slider">
+                <img src="WhatsApp Image 2026-01-27 at 18.21.41 (3).jpeg" class="active" onclick="abrirModal(this)">
+            </div>
+
+            <h3 class="dish-title">Batom Gloss Latex Love – Max Love Studio (5ml)</h3>
+
+            <span class="dish-description">
+                O Batom Gloss Latex Love da Max Love Studio combina brilho intenso com efeito moderno e sofisticado. Sua fórmula proporciona lábios iluminados, com acabamento espelhado e textura confortável, sem sensação pegajosa.
+            </span>
+
+            <div class="dish-price">
+                <h4>R$ 15,00</h4>
+                <button 
+                    class="btn-default add-cart"
+                    data-name="Batom Gloss Latex Love – Max Love Studio (5ml)"
+                    data-id="produto3"
+                    data-price="15.00"
+                    data-img="WhatsApp Image 2026-01-27 at 18.21.41 (3).jpeg"
+                    type="button">
+                    Comprar
+                </button>
+            </div>
+        </div>
+
+        <div class="dish">
+            <div class="heart-icon">
+                <i class="fa-regular"></i>
+            </div>
+
+            <div class="dish-slider">
+                <img src="WhatsApp Image 2026-01-27 at 18.21.41 (1).jpeg" class="active" onclick="abrirModal(this)">
+            </div>
+
+            <h3 class="dish-title">Espuma Cremosa de Limpeza Dermachem – Uso Diário</h3>
+
+            <span class="dish-description">
+                Espuma Cremosa de Limpeza – Uso Diário
+Limpa delicadamente enquanto cuida da hidratação natural da pele.
+Destaques: • 17% Mix de tensoativos – limpeza eficaz e suave
+* 2% Glicerina – ajuda a manter a hidratação
+* Extrato de Aloe Vera – ação calmante e refrescante
+* Pró-Vitamina B5 – auxilia na maciez e revitalização da pele
+💙 Remove impurezas do dia a dia sem deixar sensação de repuxamento.
+💙 Pele limpa, fresca e com aspecto saudável.
+🌿 Espuma Cremosa Esfoliante – Uso Diário
+Promove renovação suave da pele, removendo células mortas e deixando a textura mais uniforme.
+            </span>
+
+            <div class="dish-price">
+                <h4>R$ 10,00</h4>
+                <button 
+                    class="btn-default add-cart"
+                    data-name="Espuma Cremosa de Limpeza Dermachem – Uso Diário"
+                    data-id="produto4"
+                    data-price="10.00"
+                    data-img="WhatsApp Image 2026-01-27 at 18.21.41 (1).jpeg"
+                    type="button">
+                    Comprar
+                </button>
+            </div>
+        </div>
+
+        <div class="dish">
+            <div class="heart-icon">
+                <i class="fa-regular"></i>
+            </div>
+
+            <div class="dish-slider">
+                <img src="WhatsApp Image 2026-01-27 at 18.21.423.jpeg" class="active" onclick="abrirModal(this)">
+            </div>
+
+            <h3 class="dish-title">Bracelete Luxo com Strass modelo LV</h3>
+
+            <div class="dish-price">
+                <h4>R$ 35,00</h4>
+                <button 
+                    class="btn-default add-cart"
+                    data-name="Bracelete Luxo com Strass modelo LV"
+                    data-id="produto5"
+                    data-price="35.00"
+                    data-img="WhatsApp Image 2026-01-27 at 18.21.423.jpeg"
+                    type="button">
+                    Comprar
+                </button>
+            </div>
+        </div>
+
+        <div class="dish">
+            <div class="heart-icon">
+                <i class="fa-regular"></i>
+            </div>
+
+            <div class="dish-slider">
+                <img src="123.jpeg" class="active" onclick="abrirModal(this)">
+            </div>
+
+            <h3 class="dish-title">Gel Incolor Cílios e Sobrancelhas – Belle Angel</h3>
+
+            <span class="dish-description">
+                O toque final que faz toda diferença na sua rotina de beleza! O gel incolor para cílios e sobrancelhas Bella Angel modela, define e mantém os fios no lugar o dia todo, com efeito natural.
+            </span>
+
+            <div class="dish-price">
+                <h4>R$ 15,00</h4>
+                <button 
+                    class="btn-default add-cart"
+                    data-name="Gel Incolor Cílios e Sobrancelhas – Belle Angel"
+                    data-id="produto6"
+                    data-price="15.00"
+                    data-img="123.jpeg"
+                    type="button">
+                    Comprar
+                </button>
+            </div>
+        </div>
+
+        <div class="dish">
+            <div class="heart-icon">
+                <i class="fa-regular"></i>
+            </div>
+
+            <div class="dish-slider">
+                <img src="WhatsApp Image 2026-01-27 at 18.21.41.jpeg" class="active" onclick="abrirModal(this)">
+            </div>
+
+            <h3 class="dish-title">Pérola Negra – Mia Make</h3>
+
+            <span class="dish-description">
+                Duo de maquiagem com acabamento sofisticado e embalagem premium com brilho azul e detalhes prateados. Ideal para quem busca praticidade, beleza e um visual elegante na make do dia a dia ou profissional
+            </span>
+
+            <div class="dish-price">
+                <h4>R$ 10,00</h4>
+                <button 
+                    class="btn-default add-cart"
+                    data-name="Smart Band M6"
+                    data-id="produto7"
+                    data-price="10.00"
+                    data-img="WhatsApp Image 2026-01-27 at 18.21.41.jpeg"
+                    type="button">
+                    Comprar
+                </button>
+            </div>
+        </div>
+
+        <div class="dish">
+            <div class="heart-icon">
+                <i class="fa-regular"></i>
+            </div>
+
+            <div class="dish-slider">
+                <img src="12.jpeg" class="active" onclick="abrirModal(this)">
+            </div>
+
+            <h3 class="dish-title">Esponja de Maquiagem Beauty – Make Up Sponge</h3>
+
+            <span class="dish-description">
+                A Smart Band M6 é ideal para quem quer acompanhar a saúde e o desempenho diário.
+            </span>
+
+            <div class="dish-price">
+                <h4>R$ 10,00</h4>
+                <button 
+                    class="btn-default add-cart"
+                    data-name="Esponja de Maquiagem Beauty – Make Up Sponge"
+                    data-id="produto8"
+                    data-price="10.00"
+                    data-img="12.jpeg"
+                    type="button">
+                    Comprar
+                </button>
+            </div>
+        </div>
+
+        <div class="dish">
+            <div class="heart-icon">
+                <i class="fa-regular"></i>
+            </div>
+
+            <div class="dish-slider">
+                <img src="45.jpeg" class="active" onclick="abrirModal(this)">
+            </div>
+
+            <h3 class="dish-title">Sabonetes Faciais SIS Makeup – 100ml</h3>
+
+            <span class="dish-description">
+                A linha de sabonetes faciais SIS Makeup foi desenvolvida para limpar profundamente sem ressecar, deixando a pele macia, fresca e saudável. Dermatologicamente testados e enriquecidos com Ácido Hialurônico, são ideais para o cuidado diário do rosto.
+            </span>
+
+            <div class="dish-price">
+                <h4>R$ 10,00</h4>
+                <button 
+                    class="btn-default add-cart"
+                    data-name="Sabonetes Faciais SIS Makeup – 100ml"
+                    data-id="produto9"
+                    data-price="10.00"
+                    data-img="45.jpeg"
+                    type="button">
+                    Comprar
+                </button>
+            </div>
+        </div>
+
+    </div>
+</section>
+<footer class="footer">
+    <p>© 2026 bella maks_<br>Abraao feliphe.</p>
+</footer>
+
+    <script src="bl.js"></script>
+<div id="imageModal" class="modal" onclick="fecharModal()">
+    <img id="modalImg">
+</div>
+</body>
+</html>

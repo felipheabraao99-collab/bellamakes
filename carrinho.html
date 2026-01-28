@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finalizar Compra</title>
+    <link rel="stylesheet" href="bl.css">
+    <link rel="stylesheet" href="cart.css">
+</head>
+<body>
+    <div id="navbar">
+        <a href="#home" id="nav_logo">
+            <img src="WhatsApp Image 2026-01-23 at 11.43.19.jpeg" alt="logonav">
+        </a>
+    </div>
+
+    <main>
+        <h1>Finalizar Compra</h1>
+        <p>Itens no carrinho: <strong id="total-itens">0</strong></p>
+        <div id="cart-items"></div>
+        <h2>Total: R$ <span id="cart-total">0.00</span></h2>
+
+        <form id="contato-form">
+            <input type="text" id="nome" name="nome" placeholder="Nome completo" required>
+            <input type="text" id="telefone" name="telefone" placeholder="Telefone" required>
+            <input type="text" id="valor" name="valor" placeholder="Valor total" readonly>
+            <input type="text" id="endereco" name="endereco" placeholder="Endereço" required>
+            <input type="hidden" id="produtos" name="produtos">
+            <input type="hidden" name="pagamento_detalhado" id="pagamento_detalhado">
+
+            <select id="pagamento" name="pagamento" required>
+                <option value="">Forma de pagamento</option>
+                <option value="pix">Pix</option>
+                <option value="cartao">Cartão</option>
+                <option value="dinheiro">Dinheiro</option>
+            </select>
+
+            <section id="pagamento-pix" style="display:none; margin-top:15px;">
+                <p><strong>Pagamento via Pix</strong></p>
+                <div id="pix-qrcode" style="margin:15px 0;"></div>
+                <input type="text" id="pix-copia-cola" readonly style="margin-bottom:10px">
+                <button type="button" onclick="copiarPix()" style="background:#1d1d1d; color:#fff; border:none; padding:10px; border-radius:6px; cursor:pointer; width:100%;">
+                    Copiar código Pix
+                </button>
+            </section>
+
+            <section id="pagamento-cartao" style="display:none; margin-top:15px;">
+                <select name="tipo_cartao">
+                    <option value="">Tipo de cartão</option>
+                    <option value="credito">Crédito</option>
+                    <option value="debito">Débito</option>
+                </select>
+            </section>
+
+            <section id="pagamento-dinheiro" style="display:none; margin-top:15px;">
+                <input type="text" name="troco" placeholder="Troco para quanto?">
+            </section>
+
+            <button type="submit" id="btn-enviar" style="margin-top: 20px;">Enviar pedido</button>
+        </form>
+
+        <p id="mensagem-confirmacao" style="display:none; margin-top:20px; background:#e8f5e9; color:#1b5e20; padding:15px; border-radius:8px; font-weight:500;"></p>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+
+    <script>
+    document.addEventListener("DOMContentLoaded", () => {
+        // 🔹 Inicialização EmailJS
+        emailjs.init("kiQlGDLAqnkxLJ4E-");
+
+        // 🔹 Variáveis e Elementos
+        let carrinho = JSON.parse(localStorage.getItem("carrinho")) || [];
+        const cartItems = document.getElementById("cart-items");
+        const cartTotal = document.getElementById("cart-total");
+        const totalItens = document.getElementById("total-itens");
+        const inputValor = document.getElementById("valor");
+        const inputProdutos = document.getElementById("produtos");
+        const pagamento = document.getElementById("pagamento");
+        const form = document.getElementById("contato-form");
+        const btnEnviar = document.getElementById("btn-enviar");
+        const msg = document.getElementById("mensagem-confirmacao");
+
+        const pixInput = document.getElementById("pix-copia-cola");
+const pixQrCode = document.getElementById("pix-qrcode");
+
+        // 🔹 Função Renderizar
+        function renderizarCarrinho() {
+            if (!cartItems) return;
+            cartItems.innerHTML = "";
+
+            if (carrinho.length === 0) {
+                cartItems.innerHTML = "<p>Seu carrinho está vazio.</p>";
+                cartTotal.textContent = "0.00";
+                totalItens.textContent = "0";
+                inputValor.value = "0.00";
+                inputProdutos.value = "";
+                return;
+            }
+
+            let total = 0;
+            let qtd = 0;
+            let textoEmail = "";
+
+            carrinho.forEach((item, index) => {
+    const subtotal = item.preco * item.qtd;
+    total += subtotal;
+    qtd += item.qtd;
+    textoEmail += `${item.nome} (x${item.qtd}) - R$ ${subtotal.toFixed(2)}\n`;
+
+    cartItems.innerHTML += `
+        <div class="cart-item" style="
+            display:flex;
+            align-items:center;
+            gap:10px;
+            margin-bottom:10px;
+            border-bottom:1px solid #eee;
+            padding-bottom:8px;
+        ">
+            <img 
+                src="${item.img}" 
+                width="60" 
+                height="60"
+                style="object-fit:cover; border-radius:6px;"
+                onerror="this.style.display='none'"
+            >
+
+            <div style="flex:1;">
+                <span>${item.nome} (x${item.qtd})</span>
+                <div>
+                    <button type="button" onclick="alterarQtd(${index}, -1)">-</button>
+                    <button type="button" onclick="alterarQtd(${index}, 1)">+</button>
+                    <button type="button" onclick="removerItem(${index})">❌</button>
+                </div>
+            </div>
+
+            <strong>R$ ${subtotal.toFixed(2)}</strong>
+        </div>
+    `;
+});
+
+
+
+            cartTotal.textContent = total.toFixed(2);
+            totalItens.textContent = qtd;
+            inputValor.value = total.toFixed(2);
+            inputProdutos.value = textoEmail;
+        }
+
+        // 🔹 Funções Globais (Acessíveis pelos botões do HTML)
+        window.alterarQtd = (index, v) => {
+            carrinho[index].qtd += v;
+            if (carrinho[index].qtd <= 0) carrinho.splice(index, 1);
+            salvar();
+        };
+
+        window.removerItem = (index) => {
+            carrinho.splice(index, 1);
+            salvar();
+        };
+
+        function salvar() {
+            localStorage.setItem("carrinho", JSON.stringify(carrinho));
+            renderizarCarrinho();
+        }
+
+        pagamento.addEventListener("change", () => {
+    document.getElementById("pagamento-pix").style.display = pagamento.value === "pix" ? "block" : "none";
+    document.getElementById("pagamento-cartao").style.display = pagamento.value === "cartao" ? "block" : "none";
+    document.getElementById("pagamento-dinheiro").style.display = pagamento.value === "dinheiro" ? "block" : "none";
+
+    if (pagamento.value === "pix") {
+        const valor = inputValor.value;
+
+        // 🔹 SEU CÓDIGO PIX (exemplo)
+        const codigoPix = `00020126330014BR.GOV.BCB.PIX0111712299114805204000053039865802BR5925Isabelly Sayonara Melo de6009SAO PAULO62140510q6n1rCGJKz63047D50`;
+
+        // Copia e cola
+        pixInput.value = codigoPix;
+
+        // QR Code
+        pixQrCode.innerHTML = `
+            <img 
+                src="https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=${encodeURIComponent(codigoPix)}"
+                alt="QR Code Pix"
+            >
+        `;
+    }
+});
+
+       form.addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    if (carrinho.length === 0) {
+        alert("Carrinho vazio!");
+        return;
+    }
+
+    // 🔹 MONTA TEXTO DO PAGAMENTO
+    let textoPagamento = "";
+
+    if (pagamento.value === "pix") {
+        textoPagamento = "Pix";
+    }
+
+    if (pagamento.value === "cartao") {
+        const tipo = form.querySelector('[name="tipo_cartao"]').value;
+        textoPagamento = `Cartão (${tipo || "não informado"})`;
+    }
+
+    if (pagamento.value === "dinheiro") {
+        const troco = form.querySelector('[name="troco"]').value;
+        textoPagamento = `Dinheiro (Troco para: ${troco || "não informado"})`;
+    }
+
+    // 🔹 PREENCHE O INPUT OCULTO
+    document.getElementById("pagamento_detalhado").value = textoPagamento;
+
+    btnEnviar.disabled = true;
+    btnEnviar.textContent = "Enviando...";
+
+    emailjs.sendForm("service_eie78tm", "template_lu3y3rm", this)
+        .then(() => {
+            msg.style.display = "block";
+            msg.textContent = "✅ Pedido enviado com sucesso!Entraremos em contato para informa o horario da entrega";
+            localStorage.removeItem("carrinho");
+            carrinho = [];
+            renderizarCarrinho();
+            form.reset();
+            btnEnviar.disabled = false;
+            btnEnviar.textContent = "Enviar pedido";
+        })
+        .catch((error) => {
+            console.error("Erro EmailJS:", error);
+            alert("Erro ao enviar pedido.");
+            btnEnviar.disabled = false;
+            btnEnviar.textContent = "Enviar pedido";
+        });
+});
+        // Início
+        renderizarCarrinho();
+    });
+
+    function copiarPix() {
+    const input = document.getElementById("pix-copia-cola");
+
+    input.select();
+    input.setSelectionRange(0, 99999); // celular
+
+    navigator.clipboard.writeText(input.value).then(() => {
+        alert("✅ Código PIX copiado!");
+    });
+}
+    </script>
+</body>
+</html>

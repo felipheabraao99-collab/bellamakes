@@ -1,0 +1,455 @@
+:root {
+    --primary-color: #B98199;
+    --pink-main: #B98199;
+    --pink-dark: #9e667d;
+}
+
+body {
+    background-color: #F6F2F1;
+    margin: 0;
+    font-family: sans-serif;
+}
+
+#navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 6%;
+    background-color: var(--preto); 
+    box-shadow: 0px 4px 15px rgba(0,0,0,0.3);
+    height: 80px;
+}
+
+#nav_logo img {
+    height: 60px; 
+    width: auto;
+    display: block;
+}
+
+.frete-bar {
+    width: 100%;
+    background-color: #000;
+    overflow: hidden;
+    height: 35px;
+    display: flex;
+    align-items: center;
+}
+
+.frete-track {
+    display: flex;
+    width: max-content;
+    animation: scroll 15s linear infinite;
+}
+
+.frete-track span {
+    color: #fff;
+    font-size: 14px;
+    font-weight: 500;
+    padding-right: 40px;
+    white-space: nowrap;
+}
+
+/* Animação */
+@keyframes scroll {
+    from {
+        transform: translateX(0);
+    }
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+.search-box {
+    position: relative;
+    width: 180px; /* tamanho bom no desktop */
+}
+
+.search-box input {
+    height: 32px;              /* diminui altura */
+    padding: 6px 35px 6px 12px; /* diminui volume */
+    font-size: 13px;
+}
+
+.search-box input:focus {
+    box-shadow: 0 0 8px var(--accent);
+    border: 1px solid var(--accent);
+}
+
+.search-box i {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #9e667d;
+    cursor: pointer;
+}
+
+@media (max-width: 768px) {
+    .search-box {
+        width: 100%;        /* ocupa toda a tela */
+        max-width: 350px;   /* limite para não ficar gigante */
+        margin: 0 auto;     /* centraliza */
+    }
+}
+
+#listaProdutos {
+    list-style: none;
+    padding: 0;
+    max-width: 280px; 
+    margin: 5px auto 0;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+#listaProdutos li {
+    padding: 10px 15px;
+    border-bottom: 1px solid #eee;
+    cursor: pointer;
+}
+
+#listaProdutos li:last-child {
+    border-bottom: none;
+}
+
+#listaProdutos li:hover {
+    background-color: #f9f9f9;
+}
+
+.cart-count {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    background: #ffe100;
+    color: #000;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    font-size: 0.8rem;
+    font-weight: bold;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.cart-float {
+    text-decoration: none;
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background: #0097B2;
+    color: white;
+    width: 65px;
+    height: 65px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.4rem;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+    z-index: 1000;
+    transition: transform 0.3s ease, background-color 0.3s ease;
+    cursor: pointer;
+}
+
+.cart-float:hover {
+    transform: scale(1.1); /* Slightly enlarges on hover */
+    background: #B98199; /* Assuming you have a darker pink variable */
+}
+
+.cart-float:active {
+    transform: scale(0.95); /* Shrinks slightly when clicked */
+}
+
+#home {
+    padding: 60px 6% 20px;
+    text-align: center;
+}
+
+.title {
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: var(--preto);
+}
+
+.title span {
+    color: #B98199;
+    text-decoration: none;
+}
+
+.description {
+    color: #666;
+    margin-top: 10px;
+    font-size: 1.1rem;
+}
+
+.modelos-indicador {
+    margin-top: 30px;
+    font-weight: bold;
+}
+
+/* Configurações Gerais */
+:root {
+    --text-color: #2f3542;
+    --bg-card: #ffffff;
+    --shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+
+.dishes {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* 3 por linha */
+    gap: 30px;
+    padding: 20px 6%;
+    justify-items: center;
+}
+
+.dish {
+    background-color: var(--bg-card);
+    width: 320px;
+    border-radius: 15px;
+    padding: 20px;
+    box-shadow: var(--shadow);
+    position: relative;
+    transition: transform 0.3s ease;
+}
+
+.dish:hover {
+    transform: translateY(-5px);
+}
+
+/* Slider de Imagem */
+.dish-slider {
+    position: relative;
+    width: 100%;
+    height: 200px;
+    overflow: hidden;
+    border-radius: 10px;
+    margin-bottom: 15px;
+}
+
+.dish-slider img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: none; /* Esconde as imagens por padrão */
+}
+
+.dish-slider img.active {
+    display: block; /* Mostra apenas a imagem ativa */
+}
+
+@media (max-width: 1024px) {
+    .dishes {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+     .dishes {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+        padding: 12px;
+    }
+}
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.85);
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+}
+
+.modal img {
+    max-width: 90%;
+    max-height: 90%;
+    border-radius: 10px;
+}
+
+@media (max-width: 768px) {
+    .dish-slider {
+        height: auto;        /* deixa a altura se ajustar */
+        overflow: visible;  /* evita cortar */
+    }
+
+    .dish-slider img {
+        height: auto;       /* mantém proporção */
+        object-fit: contain;/* mostra imagem inteira */
+        max-height: 280px;  /* limite pra não ficar gigante */
+    }
+}
+
+/* Botões do Slider */
+.prev, .next {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(255, 255, 255, 0.7);
+    border: none;
+    padding: 8px 12px;
+    cursor: pointer;
+    border-radius: 50%;
+    font-weight: bold;
+}
+
+.prev { left: 5px; }
+.next { right: 5px; }
+
+/* Textos */
+.dish-title {
+    font-size: 1.4rem;
+    color: var(--text-color);
+    margin: 10px 0;
+}
+
+.dish-description {
+    font-size: 0.9rem;
+    color: #747d8c;
+    line-height: 1.4;
+    display: block;
+    margin-bottom: 15px;
+}
+
+/* Tags (Segunda Linha) */
+.span_mium .sp_um {
+    background: #f1f2f6;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    color: #57606f;
+}
+
+.dish-price {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.dish-price h4 {
+    font-size: 1.3rem;
+    color: var(--text-color);
+    margin: 0;
+}
+
+.btn-default {
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.btn-default:hover {
+    background-color: #e84118;
+}
+
+/* Botões do Slider */
+.prev, .next {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(255,255,255,0.7);
+    border: none;
+    padding: 10px;
+    cursor: pointer;
+    border-radius: 50%;
+}
+
+.next { right: 5px; }
+.prev { left: 5px; }
+
+/* Informações do Produto */
+.dish-title {
+    margin: 15px 0 5px;
+    font-size: 1.2rem;
+    color: var(--preto);
+}
+
+.dish-description {
+    font-size: 0.9rem;
+    color: #777;
+    margin-bottom: 10px;
+    flex-grow: 1;
+}
+
+.span_mium {
+    background: #f1f1f1;
+    padding: 4px 10px;
+    border-radius: 15px;
+    font-size: 0.75rem;
+    font-weight: bold;
+    color: #555;
+    width: fit-content;
+    align-items: center;
+}
+
+.dish-price h4 {
+    font-size: 1.3rem;
+    color: var(--preto);
+    margin: 0;
+}
+
+
+.add-cart {
+    width: 100%;
+    height: 42px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 600;
+    background: var(--pink-main);
+    color: white;
+    border: none;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.add-cart:hover {
+    background: var(--pink-dark);
+}
+
+.btn-instagram {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 18px;
+    background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    border-radius: 25px;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.btn-instagram:hover {
+    transform: scale(1.05);
+    opacity: 0.9;
+}
+
+.btn-instagram i {
+    font-size: 18px;
+}
+
+.footer {
+    background-color: #f2cfd8;
+    text-align: center;
+    padding: 15px;
+    font-size: 14px;
+    color: #333;
+    margin-top: 40px;
+}
+
+@media (max-width: 600px) {
+    #nav_logo img {
+        height: 55px;
+    }
+}
+
